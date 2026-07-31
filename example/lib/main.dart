@@ -2,7 +2,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:popbrain_ads_sdk/popbrain_ads_sdk.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Referrer/clickId logging is noisy and reveals attribution data, so it is tied to the
+  // debug build exactly as an integrator should tie it. Set before initialize() so the
+  // referrer lookup itself is logged.
+  PopbrainAdsSdk.setLoggingEnabled(kDebugMode);
+
+  await PopbrainAdsSdk.initialize();
+
   runApp(const ExampleApp());
 }
 
@@ -30,44 +39,22 @@ class _HomePageState extends State<HomePage> {
   final _eventNameController = TextEditingController(text: 'purchase');
   final _log = <String>[];
 
-  String? _clickId;
-  bool _resolved = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Referrer/clickId logging is noisy and reveals attribution data, so it is tied to the
-    // debug build exactly as an integrator should tie it.
-    PopbrainAdsSdk.setLoggingEnabled(kDebugMode);
-    _refreshClickId();
-  }
-
   @override
   void dispose() {
     _eventNameController.dispose();
     super.dispose();
   }
 
-  Future<void> _refreshClickId() async {
-    final clickId = await PopbrainAdsSdk.getClickId();
-    if (!mounted) return;
-    setState(() {
-      _clickId = clickId;
-      _resolved = true;
-    });
-  }
-
-  Future<void> _sendEvent() async {
+  void _sendEvent() {
     final name = _eventNameController.text.trim();
     if (name.isEmpty) {
       _append('Event name is empty — the SDK would drop this.');
       return;
     }
 
-    await PopbrainAdsSdk.trackEvent(name, {
+    PopbrainAdsSdk.trackEvent(name, {
       'value': 499,
       'currency': 'INR',
-      // Nested containers are serialised as real JSON by the plugin.
       'items': [
         {'sku': 'pro_monthly', 'qty': 1},
       ],
@@ -76,12 +63,12 @@ class _HomePageState extends State<HomePage> {
     _append("Sent '$name'.");
   }
 
-  void _append(String line) {
-    setState(() => _log.insert(0, line));
-  }
+  void _append(String line) => setState(() => _log.insert(0, line));
 
   @override
   Widget build(BuildContext context) {
+    final clickId = PopbrainAdsSdk.getClickId();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Popbrain Ads SDK')),
       body: Padding(
@@ -92,18 +79,17 @@ class _HomePageState extends State<HomePage> {
             Card(
               child: ListTile(
                 title: const Text('clickId'),
-                subtitle: Text(_attributionLabel()),
+                subtitle: Text(clickId ?? 'null — organic install, or not resolved yet'),
                 trailing: IconButton(
                   icon: const Icon(Icons.refresh),
-                  onPressed: _refreshClickId,
+                  onPressed: () => setState(() {}),
                 ),
               ),
             ),
             const SizedBox(height: 8),
             Text(
-              'The install is reported automatically at app start — nothing to call. '
-              'The referrer is read off the main thread, so an early read can be null; '
-              'refresh after a moment.',
+              'The install is read and reported by initialize() in main(). A locally '
+              'installed build has no Play referrer, so clickId stays null here.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const Divider(height: 32),
@@ -133,12 +119,5 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
     );
-  }
-
-  String _attributionLabel() {
-    if (!_resolved) return 'Reading…';
-    final clickId = _clickId;
-    if (clickId == null) return 'null — organic install, or not resolved yet';
-    return clickId;
   }
 }

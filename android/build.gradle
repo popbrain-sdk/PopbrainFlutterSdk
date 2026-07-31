@@ -17,11 +17,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        // The native Popbrain Android SDK is published through JitPack. Declared here so a
-        // standard Flutter app resolves it with no edits to its own android/build.gradle.
-        // Apps that opt into dependencyResolutionManagement with FAIL_ON_PROJECT_REPOS must
-        // add this same repository to their settings.gradle instead — see README.
-        maven { url = uri("https://jitpack.io") }
     }
 }
 
@@ -33,7 +28,6 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        // Matches the native SDK's own minSdk.
         minSdk = 21
     }
 
@@ -52,8 +46,9 @@ android {
 }
 
 dependencies {
-    // The attribution logic lives entirely in the native SDK — this module is only a
-    // MethodChannel bridge over it. api(), not implementation(), so an integrator who also
-    // calls PopbrainAdsSDK directly from their own Kotlin/Java sees the same classes.
-    api "com.github.popbrain-sdk:PopbrainAdsSdk:1.2.0"
+    // Install Referrer API — the plugin's only runtime dependency, and the one thing that has
+    // no Dart equivalent. Everything else the SDK does (HTTP, JSON, storage semantics,
+    // retries) is implemented in Dart on top of dart:io and dart:convert, so no HTTP or
+    // serialisation library is pulled into the integrator's app on either side.
+    implementation "com.android.installreferrer:installreferrer:2.2"
 }
