@@ -1,0 +1,21 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // Where the native Popbrain Android SDK is published. An integrator's own app needs
+        // this line too if their build enables FAIL_ON_PROJECT_REPOS — see the plugin README.
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

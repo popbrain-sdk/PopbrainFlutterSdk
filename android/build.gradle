@@ -1,0 +1,59 @@
+group = "ads.popbrain.sdk.flutter"
+version = "0.1.0"
+
+buildscript {
+    ext.kotlin_version = "2.0.21"
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.9.2"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // The native Popbrain Android SDK is published through JitPack. Declared here so a
+        // standard Flutter app resolves it with no edits to its own android/build.gradle.
+        // Apps that opt into dependencyResolutionManagement with FAIL_ON_PROJECT_REPOS must
+        // add this same repository to their settings.gradle instead — see README.
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace = "ads.popbrain.sdk.flutter"
+    compileSdk = 35
+
+    defaultConfig {
+        // Matches the native SDK's own minSdk.
+        minSdk = 21
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+}
+
+dependencies {
+    // The attribution logic lives entirely in the native SDK — this module is only a
+    // MethodChannel bridge over it. api(), not implementation(), so an integrator who also
+    // calls PopbrainAdsSDK directly from their own Kotlin/Java sees the same classes.
+    api "com.github.popbrain-sdk:PopbrainAdsSdk:1.2.0"
+}

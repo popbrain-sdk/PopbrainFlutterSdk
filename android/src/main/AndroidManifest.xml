@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Deliberately empty. The INTERNET permission, the BIND_GET_INSTALL_REFERRER_SERVICE
+    permission, the SdkInitProvider ContentProvider and the InstallReferrerReceiver all come
+    from the native SDK's own manifest and reach the host app through manifest merging.
+    Re-declaring them here would only risk them drifting out of sync.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
