@@ -36,7 +36,7 @@ void main() {
     await build();
     await tracker.track(ReferrerParser.parse('utm_source=popbrain&clickId=abc123'));
 
-    expect(api.gets.single.path, 'api/v1/analytics/install/add');
+    expect(api.gets.single.path, 'api/v3/analytics/install/add');
     expect(api.gets.single.query, {'utm_source': 'popbrain', 'clickId': 'abc123'});
     expect(storage.installReported, isTrue);
     expect(storage.clickId, 'abc123');

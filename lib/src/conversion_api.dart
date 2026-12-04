@@ -2,8 +2,8 @@ import 'api_result.dart';
 import 'popbrain_api_client.dart';
 
 abstract final class ConversionApi {
-  /// `{base}/api/v1/analytics/install/add?clickId={clickId}&<rest of the referrer>`
-  static const _installPath = 'api/v1/analytics/install/add';
+  /// `{base}/api/v3/analytics/install/add?clickId={clickId}&<rest of the referrer>`
+  static const _installPath = 'api/v3/analytics/install/add';
 
   /// Forwards the whole parsed referrer, not just the clickId — the server receives every
   /// field the Play referrer carried (utm_source, utm_campaign, gclid, …) and decides what to

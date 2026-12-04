@@ -40,7 +40,7 @@ void main() {
     analytics.sendEvent('purchase', {'value': 499, 'currency': 'INR'});
     await pumpEventQueue();
 
-    expect(api.posts.single.path, 'api/v1/pixel/s2s');
+    expect(api.posts.single.path, 'api/v3/pixel/s2s');
     expect(body(0), {
       'value': 499,
       'currency': 'INR',

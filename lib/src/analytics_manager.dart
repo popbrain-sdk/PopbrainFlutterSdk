@@ -23,7 +23,7 @@ class PopbrainAnalyticsManager {
         _delay = delay ?? Future<void>.delayed;
 
   static const _maxPendingEvents = 100;
-  static const _s2sPath = 'api/v1/pixel/s2s';
+  static const _s2sPath = 'api/v3/pixel/s2s';
 
   /// Retries for a transient event failure, with backoff. Permanent failures never retry.
   static const _maxEventRetries = 2;
