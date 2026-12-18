@@ -1,16 +1,25 @@
 # Changelog
 
+## 3.0.0
+
+Flutter wrapper over the Popbrain Android SDK **3.0.0**, aligned with the React Native wrapper.
+
+- Bridges the native SDK `com.github.popbrain-sdk:PopbrainAdsSdk:3.0.0` (was `1.2.0`); all
+  attribution logic lives in the native SDK, unchanged.
+- Public API: `trackEvent`, `getClickId`, `setAdvertiserId`, `setLoggingEnabled`,
+  `initAnalytics` — identical surface to the React Native wrapper.
+- Install attribution runs automatically at app start via the native `ContentProvider` — no
+  Dart-side initialisation.
+- Nested maps and lists in event params are serialised as real JSON.
+- README documents the Play Store campaign URL (`referrer=utm_source%3Dpopbrain`; Popbrain
+  injects the `clickId`, do not hardcode it) and the full API.
+- Android only. Calls are no-ops on other platforms rather than throwing.
+
 ## 0.1.0
 
-Initial release — a standalone Dart implementation of Popbrain install attribution.
+Initial release. Flutter wrapper over the Popbrain Android SDK 1.2.0.
 
-- Install attribution via the Google Play Install Referrer, reported once per device.
-- `initialize`, `trackEvent`, `getClickId`, `setAdvertiserId`, `setLoggingEnabled`,
-  `initAnalytics`.
-- Attribution logic, HTTP, the event queue and the retry policy are all in Dart. Native code is
-  limited to the Play Install Referrer service, the key/value store and the legacy install
-  broadcast.
-- No third-party dependencies on either side beyond Google's Install Referrer library.
-- Storage is compatible with the native Android SDK's, so an app migrating from it does not
-  re-report its install.
+- Install attribution runs automatically at app start — no Dart-side initialisation.
+- `trackEvent`, `getClickId`, `setAdvertiserId`, `setLoggingEnabled`, `initAnalytics`.
+- Nested maps and lists in event params are serialised as real JSON.
 - Android only. Calls are no-ops on other platforms rather than throwing.
