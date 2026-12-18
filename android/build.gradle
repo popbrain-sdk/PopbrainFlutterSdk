@@ -1,5 +1,5 @@
 group = "ads.popbrain.sdk.flutter"
-version = "3.0.0"
+version = "3.0.1"
 
 buildscript {
     ext.kotlin_version = "2.0.21"
@@ -55,5 +55,5 @@ dependencies {
     // The attribution logic lives entirely in the native SDK — this module is only a
     // MethodChannel bridge over it. api(), not implementation(), so an integrator who also
     // calls PopbrainAdsSDK directly from their own Kotlin/Java sees the same classes.
-    api "com.github.popbrain-sdk:PopbrainAdsSdk:3.0.0"
+    api "com.github.popbrain-sdk:PopbrainAdsSdk:3.0.1"
 }

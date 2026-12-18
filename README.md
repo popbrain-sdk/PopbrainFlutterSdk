@@ -7,7 +7,7 @@ install back to Popbrain so the click can be counted as a conversion, and attrib
 in-app events you send to that same click.
 
 It is a thin bridge over the native [Popbrain Android SDK](https://github.com/popbrain-sdk/PopbrainAdsSdk)
-(`3.0.0`) — all the attribution logic lives there, unchanged. This mirrors the React Native
+(`3.0.1`) — all the attribution logic lives there, unchanged. This mirrors the React Native
 wrapper exactly; both are bridges over the same native SDK, so behaviour is identical across
 the two.
 
@@ -15,7 +15,7 @@ the two.
 
 ```yaml
 dependencies:
-  popbrain_ads_sdk: ^3.0.0
+  popbrain_ads_sdk: ^3.0.1
 ```
 
 The native SDK is published through JitPack, and the plugin declares that repository itself,

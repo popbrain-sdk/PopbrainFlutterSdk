@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1
+
+- Bump the native dependency to `com.github.popbrain-sdk:PopbrainAdsSdk:3.0.1` (latest), so the
+  Flutter wrapper ships the same native SDK as the current native and React Native releases. No
+  Dart/API changes.
+
 ## 3.0.0
 
 Flutter wrapper over the Popbrain Android SDK **3.0.0**, aligned with the React Native wrapper.

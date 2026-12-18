@@ -1,6 +1,6 @@
 name: popbrain_ads_sdk
 description: "Install attribution for Flutter apps using the Google Play Install Referrer, powered by the Popbrain Ads SDK."
-version: 3.0.0
+version: 3.0.1
 homepage: https://github.com/popbrain-sdk/PopbrainFlutterSdk
 repository: https://github.com/popbrain-sdk/PopbrainFlutterSdk
 issue_tracker: https://github.com/popbrain-sdk/PopbrainFlutterSdk/issues
